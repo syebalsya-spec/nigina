@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>💖 Нигина — моя любовь 💖</title>
+  <!-- Шрифты и иконки -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Montserrat:wght@300;400;500&family=Cormorant+Garamond:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Swiper для слайдера -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 30% 20%, #ffe6ea 0%, #fcd5d9 40%, #f7c8d0 80%, #f0bcc5 100%);
+      background-attachment: fixed;
+      font-family: 'Montserrat', sans-serif;
+      color: #4a2626;
+      overflow-x: hidden;
+      position: relative;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Анимированный градиент фона */
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: radial-gradient(circle at 70% 80%, rgba(255,220,230,0.4) 0%, transparent 60%),
+                  radial-gradient(circle at 20% 40%, rgba(255,240,245,0.5) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+      animation: breatheBg 12s infinite alternate;
+    }
+    @keyframes breatheBg {
+      0% { opacity: 0.5; transform: scale(1); }
+      100% { opacity: 1; transform: scale(1.05); }
+    }
+
+    /* Основной контейнер */
+    .wrapper {
+      position: relative;
+      z-index: 10;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Заголовок с именем */
+    .hero {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+    .hero h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3.5rem, 15vw, 6rem);
+      font-weight: 400;
+      color: #9e3d54;
+      text-shadow: 0 0 20px #ffb6c1, 0 0 40px #ffd0da;
+      letter-spacing: 4px;
+      margin-bottom: 0.2rem;
+      animation: softGlow 4s infinite alternate;
+      position: relative;
+      display: inline-block;
+    }
+    @keyframes softGlow {
+      from { text-shadow: 0 0 15px #ffb6c1, 0 0 30px #ffe0e8; }
+      to { text-shadow: 0 0 25px #ff90a8, 0 0 50px #ffd9e2; }
+    }
+    .hero .sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-style: italic;
+      color: #6e3846;
+      border-top: 1.5px solid rgba(200, 120, 140, 0.5);
+      border-bottom: 1.5px solid rgba(200, 120, 140, 0.5);
+      display: inline-block;
+      padding: 0.5rem 1.8rem;
+      letter-spacing: 4px;
+      backdrop-filter: blur(4px);
+      background: rgba(255, 245, 245, 0.2);
+      border-radius: 30px;
+      margin-top: 0.5rem;
+    }
+
+    /* Галерея полароид */
+    .gallery-section {
+      margin: 2rem 0 1.5rem;
+      width: 100%;
+    }
+    .swiper {
+      width: 100%;
+      padding: 10px 0 40px;
+    }
+    .swiper-slide {
+      background: transparent;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .polaroid {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 14px 14px 22px;
+      border-radius: 16px 40px 16px 40px;
+      box-shadow: 0 20px 30px -8px rgba(140, 60, 80, 0.25), 0 8px 16px rgba(0,0,0,0.05), inset 0 0 0 1px rgba(255,255,255,0.8);
+      transform: rotate(0deg);
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1);
+      max-width: 280px;
+      margin: 0 auto;
+      border: 1px solid rgba(255, 230, 235, 0.9);
+      -webkit-touch-callout: default;
+    }
+    .polaroid:active {
+      transform: scale(0.98) rotate(-1deg);
+      box-shadow: 0 25px 35px -10px rgba(160, 70, 90, 0.4), inset 0 0 0 2px #ffeef2;
+    }
+    .polaroid img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      border-radius: 12px 28px 12px 28px;
+      display: block;
+      border: 2px solid white;
+      box-shadow: 0 6px 12px rgba(100, 40, 50, 0.1);
+      transition: transform 0.3s, filter 0.3s;
+      pointer-events: none; /* чтобы не мешало клику по карточке */
+    }
+    .polaroid .caption {
+      text-align: center;
+      margin-top: 12px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.6rem;
+      color: #7a3448;
+      text-shadow: 1px 1px 0 rgba(255,255,240,0.8);
+      letter-spacing: 2px;
+    }
+
+    /* Карточка с посланием */
+    .love-note {
+      width: 100%;
+      margin: 2rem 0;
+      background: rgba(255, 250, 250, 0.5);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 50px 20px 50px 20px;
+      padding: 2rem 1.8rem;
+      box-shadow: 0 25px 40px rgba(170, 80, 100, 0.15), inset 0 2px 12px #fff9fb;
+      border: 2px solid rgba(255, 215, 225, 0.7);
+      text-align: center;
+    }
+    .love-note p {
+      font-size: 1.3rem;
+      line-height: 1.7;
+      font-weight: 300;
+      color: #4f2b2b;
+      margin: 1rem 0;
+    }
+    .love-note i {
+      color: #c45d77;
+      margin: 0 6px;
+    }
+    .signature-note {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.5rem;
+      color: #a0425a;
+      margin-top: 0.8rem;
+    }
+
+    /* Интерактивная 3D-открытка */
+    .interactive-card {
+      margin: 2.5rem 0 1rem;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+    .flip-card {
+      background: transparent;
+      width: 260px;
+      height: 340px;
+      perspective: 1500px;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.9s cubic-bezier(0.23, 1, 0.32, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+    .flip-card.tapped .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-front, .flip-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 40px 12px 40px 12px;
+      box-shadow: 0 20px 35px rgba(150, 70, 90, 0.2);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+      background: rgba(255, 245, 245, 0.75);
+      backdrop-filter: blur(10px);
+      border: 2px solid #ffd0da;
+    }
+    .flip-front {
+      background: rgba(255, 235, 240, 0.8);
+    }
+    .flip-back {
+      background: rgba(255, 225, 230, 0.85);
+      transform: rotateY(180deg);
+      color: #5a2c38;
+    }
+    .flip-front i, .flip-back i {
+      font-size: 3rem;
+      color: #b3536d;
+      margin-bottom: 15px;
+    }
+    .flip-front h3, .flip-back h3 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.2rem;
+    }
+    .flip-back p {
+      font-size: 1.2rem;
+      margin: 8px 0;
+    }
+
+    /* Кнопка музыка */
+    .music-toggle {
+      margin: 25px 0 10px;
+    }
+    #playMusicBtn {
+      background: rgba(230, 160, 175, 0.3);
+      border: 2px solid #bf6f83;
+      color: #682c3c;
+      padding: 14px 28px;
+      font-size: 1.3rem;
+      border-radius: 60px;
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      letter-spacing: 2px;
+      transition: 0.3s;
+      box-shadow: 0 8px 18px rgba(170, 90, 110, 0.15);
+      width: fit-content;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #playMusicBtn:active {
+      background: rgba(245, 180, 195, 0.6);
+      transform: scale(0.97);
+    }
+
+    /* Canvas для эффектов */
+    #magicCanvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 9;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 2rem;
+      font-size: 0.9rem;
+      opacity: 0.8;
+      color: #7a4a55;
+    }
+
+    /* Увеличенное фото (модальное) */
+    .lightbox {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(20, 10, 10, 0.8);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .lightbox.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .lightbox img {
+      max-width: 90%;
+      max-height: 85%;
+      border-radius: 30px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      border: 3px solid white;
+    }
+    .lightbox .close {
+      position: absolute;
+      top: 20px; right: 25px;
+      font-size: 40px;
+      color: white;
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    /* Адаптация для очень маленьких */
+    @media (max-width: 380px) {
+      .love-note p { font-size: 1.1rem; }
+      .polaroid { max-width: 240px; }
+      .flip-card { width: 230px; height: 310px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Canvas для частиц (сердечки, лепестки, магия) -->
+  <canvas id="magicCanvas"></canvas>
+
+  <!-- Лайтбокс для фото -->
+  <div class="lightbox" id="lightbox">
+    <span class="close">&times;</span>
+    <img id="lightboxImg" src="" alt="Увеличенное фото">
+  </div>
+
+  <div class="wrapper">
+    <div class="hero">
+      <h1>Нигина</h1>
+      <div class="sub">ты — моё вдохновение</div>
+    </div>
+
+    <!-- Галерея (замени src на свои фото) -->
+    <div class="gallery-section">
+      <div class="swiper">
+        <div class="swiper-wrapper">
+          <!-- Слайд 1 -->
+          <div class="swiper-slide">
+            <div class="polaroid" data-src="https://placekitten.com/600/750">
+              <img src="1.png" alt="Нигина 1">
+              <div class="caption">твой взгляд ✦</div>
+            </div>
+          </div>
+          <!-- Слайд 2 -->
+          <div class="swiper-slide">
+            <div class="polaroid" data-src="https://placekitten.com/601/750">
+              <img src="2.png" alt="Нигина 2">
+              <div class="caption">улыбка солнца</div>
+            </div>
+          </div>
+          <!-- Слайд 3 -->
+          <div class="swiper-slide">
+            <div class="polaroid" data-src="https://placekitten.com/602/750">
+              <img src="5.png" alt="Нигина 3">
+              <div class="caption">нежность ✦</div>
+            </div>
+          </div>
+          <!-- Слайд 4 -->
+          <div class="swiper-slide">
+            <div class="polaroid" data-src="https://placekitten.com/603/750">
+              <img src="4.png" alt="Нигина 4">
+              <div class="caption">моя вселенная</div>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+      </div>
+    </div>
+
+    <!-- Любовное послание -->
+    <div class="love-note">
+      <i class="fas fa-quote-left" style="font-size: 1.8rem; opacity: 0.7;"></i>
+      <p>
+        Нигина, с тобой каждый миг — волшебство. Твоя красота как рассвет, твой смех — музыка. Ты делаешь мир ярче и добрее. Спасибо, что ты есть.
+      </p>
+      <i class="fas fa-quote-right" style="font-size: 1.8rem; opacity: 0.7;"></i>
+      <div class="signature-note">— твой навсегда</div>
+    </div>
+
+    <!-- 3D-открытка -->
+    <div class="interactive-card">
+      <div class="flip-card" id="flipCard">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <i class="fas fa-heart"></i>
+            <h3>Коснись меня</h3>
+            <i class="fas fa-hand-pointer"></i>
+          </div>
+          <div class="flip-back">
+            <i class="fas fa-gem"></i>
+            <h3>Ты — чудо</h3>
+            <p>Самая красивая,<br>нежная и любимая.<br>💖 Нигина 💖</p>
+            <i class="fas fa-feather-alt"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Музыка -->
+    <div class="music-toggle">
+      <button id="playMusicBtn"><i class="fas fa-music"></i> Включить мелодию <i class="fas fa-heart"></i></button>
+    </div>
+    <audio id="bgMusic" loop preload="auto">
+      <!-- Замени на свою романтичную мелодию -->
+      <source src="Пицца - Романс.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="footer">
+      <span>создано с бесконечной любовью ✦</span>
+    </div>
+  </div>
+
+  <!-- Скрипты -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    (function(){
+      "use strict";
+
+      // --- Swiper с улучшенными настройками для мобильных ---
+      const swiper = new Swiper('.swiper', {
+        loop: true,
+        effect: 'coverflow',
+        grabCursor: true,
+        centeredSlides: true,
+        slidesPerView: 1.2,
+        spaceBetween: 15,
+        coverflowEffect: {
+          rotate: 0,
+          stretch: 20,
+          depth: 150,
+          modifier: 1,
+          slideShadows: false,
+        },
+        pagination: {
+          el: '.swiper-pagination',
+          clickable: true,
+          dynamicBullets: true,
+        },
+        navigation: {
+          nextEl: '.swiper-button-next',
+          prevEl: '.swiper-button-prev',
+        },
+        autoplay: {
+          delay: 3500,
+          disableOnInteraction: false,
+        },
+        breakpoints: {
+          480: { slidesPerView: 1.5, spaceBetween: 20 },
+          640: { slidesPerView: 2, spaceBetween: 25 },
+        }
+      });
+
+      // --- Музыка (с учетом мобильных ограничений) ---
+      const music = document.getElementById('bgMusic');
+      const musicBtn = document.getElementById('playMusicBtn');
+      let isPlaying = false;
+      music.volume = 0.3;
+      
+      musicBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (!isPlaying) {
+          music.play().then(() => {
+            isPlaying = true;
+            musicBtn.innerHTML = '<i class="fas fa-pause"></i> Пауза <i class="fas fa-heart"></i>';
+            // Вибрация при старте (если поддерживается)
+            if (navigator.vibrate) navigator.vibrate(20);
+          }).catch(err => {
+            alert('Нажмите ещё раз — браузер требует взаимодействия');
+          });
+        } else {
+          music.pause();
+          isPlaying = false;
+          musicBtn.innerHTML = '<i class="fas fa-music"></i> Включить мелодию <i class="fas fa-heart"></i>';
+        }
+      });
+
+      // --- Лайтбокс для фото (двойной тап / клик) ---
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const closeBtn = document.querySelector('.lightbox .close');
+      
+      document.querySelectorAll('.polaroid').forEach(card => {
+        card.addEventListener('click', (e) => {
+          // Не открывать, если клик был по кнопкам слайдера
+          if (e.target.closest('.swiper-button-next, .swiper-button-prev')) return;
+          
+          const src = card.getAttribute('data-src') || card.querySelector('img').src;
+          lightboxImg.src = src;
+          lightbox.classList.add('show');
+          if (navigator.vibrate) navigator.vibrate(10);
+        });
+      });
+      
+      closeBtn.addEventListener('click', () => {
+        lightbox.classList.remove('show');
+      });
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) lightbox.classList.remove('show');
+      });
+
+      // --- 3D открытка (тап для мобильных) ---
+      const flipCard = document.getElementById('flipCard');
+      flipCard.addEventListener('click', () => {
+        flipCard.classList.toggle('tapped');
+        if (navigator.vibrate) navigator.vibrate(15);
+      });
+
+      // --- СЛОЖНЫЙ CANVAS: частицы (сердечки + лепестки) с параллаксом и акселерометром ---
+      const canvas = document.getElementById('magicCanvas');
+      const ctx = canvas.getContext('2d');
+      let width, height;
+      let particles = [];
+      
+      const PARTICLE_COUNT = 80;
+      
+      // Параллакс: смещение от центра под влиянием мыши/гироскопа
+      let offsetX = 0, offsetY = 0;
+      let targetOffsetX = 0, targetOffsetY = 0;
+      
+      // Гироскоп
+      if (window.DeviceOrientationEvent) {
+        window.addEventListener('deviceorientation', (e) => {
+          if (e.beta && e.gamma) {
+            targetOffsetX = (e.gamma / 30) * 15; // -45..45 -> -15..15
+            targetOffsetY = (e.beta / 45) * 15;
+          }
+        });
+      }
+      
+      // Мышь
+      window.addEventListener('mousemove', (e) => {
+        targetOffsetX = (e.clientX / width - 0.5) * 30;
+        targetOffsetY = (e.clientY / height - 0.5) * 30;
+      });
+      
+      // Плавное движение
+      function lerp(start, end, amt) { return start + (end - start) * amt; }
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+        initParticles();
+      }
+
+      function random(min, max) { return Math.random() * (max - min) + min; }
+
+      function initParticles() {
+        particles = [];
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+          particles.push({
+            type: Math.random() > 0.4 ? 'heart' : 'petal',
+            x: random(0, width),
+            y: random(-height*0.3, height*1.2),
+            size: random(14, 38),
+            speedY: random(0.3, 1.2),
+            speedX: random(-0.2, 0.2),
+            rotation: random(0, Math.PI*2),
+            rotSpeed: random(-0.015, 0.015),
+            opacity: random(0.35, 0.75),
+            color: `hsla(${random(340, 10)}, 75%, 70%, 0.7)`,
+            petalHue: random(340, 20),
+            // для параллакса
+            baseX: 0, baseY: 0,
+          });
+        }
+      }
+
+      function drawVectorHeart(ctx, x, y, size, rot, color, opacity) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.scale(size / 30, size / 30);
+        ctx.beginPath();
+        ctx.moveTo(0, 8);
+        ctx.bezierCurveTo(-8, -2, -20, -2, -14, 10);
+        ctx.bezierCurveTo(-10, 16, 0, 26, 0, 26);
+        ctx.bezierCurveTo(0, 26, 10, 16, 14, 10);
+        ctx.bezierCurveTo(20, -2, 8, -2, 0, 8);
+        ctx.closePath();
+        ctx.fillStyle = color;
+        ctx.globalAlpha = opacity;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawPetal(ctx, x, y, size, rot, hue, opacity) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.scale(size/24, size/24);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 8, 14, 0, 0, Math.PI*2);
+        ctx.fillStyle = `hsla(${hue}, 70%, 80%, ${opacity})`;
+        ctx.shadowColor = `hsla(${hue}, 80%, 70%, 0.6)`;
+        ctx.shadowBlur = 14;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.restore();
+      }
+
+      function updateParticles() {
+        // Плавное обновление параллакса
+        offsetX = lerp(offsetX, targetOffsetX, 0.05);
+        offsetY = lerp(offsetY, targetOffsetY, 0.05);
+        
+        for (let p of particles) {
+          // Базовое движение
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.rotation += p.rotSpeed;
+          
+          // Применяем параллакс (частицы двигаются в противоположную сторону)
+          const parallaxFactor = 0.3;
+          p.x += offsetX * 0.02;
+          p.y += offsetY * 0.02;
+          
+          // Границы
+          if (p.y > height + 60) {
+            p.y = -40;
+            p.x = random(0, width);
+          }
+          if (p.x > width + 50) p.x = -30;
+          if (p.x < -50) p.x = width + 30;
+          
+          // Мерцание
+          p.opacity = 0.4 + 0.3 * Math.sin(Date.now() * 0.002 + p.x);
+        }
+      }
+
+      function drawParticles() {
+        for (let p of particles) {
+          if (p.type === 'heart') {
+            drawVectorHeart(ctx, p.x, p.y, p.size, p.rotation, p.color, p.opacity);
+          } else {
+            drawPetal(ctx, p.x, p.y, p.size, p.rotation, p.petalHue, p.opacity);
+          }
+        }
+      }
+
+      // Эффект сияния при касании (мобильный)
+      let touchX = -100, touchY = -100, touchActive = false;
+      
+      function drawTouchGlow() {
+        if (touchActive) {
+          const gradient = ctx.createRadialGradient(touchX, touchY, 5, touchX, touchY, 150);
+          gradient.addColorStop(0, 'rgba(255, 200, 210, 0.3)');
+          gradient.addColorStop(0.6, 'rgba(255, 180, 190, 0.1)');
+          gradient.addColorStop(1, 'transparent');
+          ctx.fillStyle = gradient;
+          ctx.fillRect(0, 0, width, height);
+        }
+      }
+
+      function animateCanvas() {
+        ctx.clearRect(0, 0, width, height);
+        drawTouchGlow();
+        updateParticles();
+        drawParticles();
+        requestAnimationFrame(animateCanvas);
+      }
+
+      // Слушатели касаний
+      window.addEventListener('touchstart', (e) => {
+        if (e.touches.length) {
+          touchX = e.touches[0].clientX;
+          touchY = e.touches[0].clientY;
+          touchActive = true;
+        }
+      });
+      window.addEventListener('touchmove', (e) => {
+        if (e.touches.length) {
+          touchX = e.touches[0].clientX;
+          touchY = e.touches[0].clientY;
+        }
+      });
+      window.addEventListener('touchend', () => {
+        touchActive = false;
+      });
+      window.addEventListener('mousemove', (e) => {
+        touchX = e.clientX;
+        touchY = e.clientY;
+        touchActive = true;
+        setTimeout(() => { touchActive = false; }, 100);
+      });
+
+      // Всплеск сердец при взаимодействии
+      function burstHearts(px, py, count = 14) {
+        for (let i=0; i<count; i++) {
+          particles.push({
+            type: 'heart',
+            x: px + random(-50,50),
+            y: py + random(-50,50),
+            size: random(18, 40),
+            speedY: random(-1.5, 0.8),
+            speedX: random(-1.8, 1.8),
+            rotation: 0,
+            rotSpeed: random(-0.04,0.04),
+            opacity: 0.9,
+            color: `hsla(${random(340, 20)}, 85%, 70%, 0.9)`,
+          });
+        }
+        if (particles.length > 180) particles = particles.slice(-150);
+        if (navigator.vibrate) navigator.vibrate(20);
+      }
+
+      // Добавляем всплески на интерактивные элементы
+      document.querySelector('.flip-card').addEventListener('click', (e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        burstHearts(rect.left + rect.width/2, rect.top + rect.height/2, 16);
+      });
+      
+      document.querySelectorAll('.polaroid').forEach(el => {
+        el.addEventListener('click', (e) => {
+          const rect = el.getBoundingClientRect();
+          burstHearts(rect.left + rect.width/2, rect.top + rect.height/2, 12);
+        });
+      });
+
+      document.querySelector('.hero h1').addEventListener('click', (e) => {
+        burstHearts(window.innerWidth/2, 180, 25);
+      });
+
+      // Инициализация
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+      animateCanvas();
+
+      // Убираем рывки при скролле на мобильных
+      let timer;
+      window.addEventListener('scroll', () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          targetOffsetX = 0; targetOffsetY = 0;
+        }, 150);
+      }, { passive: true });
+
+    })();
+  </script>
+  <style>
+    /* Дополнительные улучшения для мобильных */
+    .swiper-button-next:after, .swiper-button-prev:after {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #b35f75;
+    }
+    .swiper-pagination-bullet {
+      background: #c47a8b;
+      opacity: 0.5;
+    }
+    .swiper-pagination-bullet-active {
+      background: #a13e57;
+      opacity: 1;
+    }
+    /* Убираем синий подсвет при тапе */
+    button, .polaroid, .flip-card {
+      -webkit-tap-highlight-color: transparent;
+      outline: none;
+    }
+    /* Плавный скролл */
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</body>
+</html>
